@@ -73,6 +73,9 @@ td.t{font-weight:600;white-space:nowrap}
 .video{margin-top:1.6rem;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,#0c1630,#101f42);display:grid;place-items:center;text-align:center;color:var(--mute);padding:1.5rem;overflow:hidden}
 .video iframe{width:100%;height:100%;border:0}
 
+.demo-figure{margin-top:1.6rem;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.demo-figure img{display:block;width:100%;height:auto}
+
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;margin-top:1.8rem}
 .member{padding-top:1.2rem;border-top:2px solid var(--line)}
 .member:hover{border-top-color:var(--gold)}
