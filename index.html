@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC Insight | Congestion and thermal hotspot prediction for VLSI placement</title>
+<meta name="description" content="IC Insight predicts routing congestion and thermal hotspots in placed digital designs, proposes a legal alternative placement and verifies the result with independent tools. A TOBB ETÜ capstone project.">
+<meta property="og:title" content="IC Insight">
+<meta property="og:description" content="Predict, improve, verify: a machine-learning decision-support prototype for VLSI physical design.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23060b17'/%3E%3Cpath d='M20 70h22V40h38M42 70h38' stroke='%23d6b26a' stroke-width='7' fill='none'/%3E%3Ccircle cx='80' cy='40' r='7' fill='%23ff7a45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>IC Insight</a>
+    <nav aria-label="Main menu">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="project.html">Project</a>
+      <a href="team.html">Team</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <h1>Spot the congestion and the heat before they happen.</h1>
+    <p class="lead">IC Insight predicts routing congestion and thermal hotspots in a placed digital design, proposes a legal alternative placement, and checks the improvement with tools independent of the model.</p>
+    <div class="cta">
+      <a class="btn main" href="#demo">Watch the demo</a>
+      <a class="btn alt" href="project.html">Explore the project</a>
+    </div>
+    <p class="course">TOBB University of Economics and Technology, BİL 495 / YAP 495 capstone project, Fall 2026–2027</p>
+  </div>
+</div>
+
+<section class="first">
+  <div class="wrap">
+    <h2>Predict, improve, verify</h2>
+    <p class="prose">Late discovery of routing congestion or thermal hotspots forces costly placement revisions and repeated analyses. IC Insight surfaces these risks right after placement, before detailed routing begins.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Predict</h3><p>The placement is rasterized into a seven-channel image. A U-Net produces congestion and thermal risk maps and lists the hot regions as warnings.</p></div>
+      <div class="step"><b>2</b><h3>Improve</h3><p>Cells in risky regions are moved while overlap, row and site legality and a 5% wirelength limit are enforced. Illegal moves are rolled back.</p></div>
+      <div class="step"><b>3</b><h3>Verify</h3><p>The original and improved placements are compared with OpenROAD global routing and a reference thermal solver, never with the model alone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>Demo</h2>
+    <p class="prose">The walkthrough video shows prediction, improvement and verification on a bundled public example. The interactive Streamlit demo serves bundled examples and precomputed comparisons only.</p>
+    <div class="video">
+      <!-- WHEN THE VIDEO IS READY, replace the paragraph below with:
+      <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="IC Insight walkthrough video" allowfullscreen></iframe> -->
+      <p>Walkthrough video coming soon.</p>
+    </div>
+    <div class="cta">
+      <!-- When the Streamlit app is live, replace href="#" with its address -->
+      <a class="btn alt" href="#" aria-disabled="true">Streamlit demo (coming soon)</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Keep exploring</h2>
+    <div class="links">
+      <a href="project.html"><h3>The project</h3><span>Problem, method, scope and measurable targets.</span></a>
+      <a href="team.html"><h3>The team</h3><span>Four students and our advisor.</span></a>
+      <a href="reports.html"><h3>Reports</h3><span>Every course report as PDF and Word.</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>IC Insight is a university research prototype (TOBB ETÜ, BİL/YAP 495). Its outputs are advisory and are not a substitute for professional design verification.</p>
+    <p><a href="mailto:ic.insight.project@gmail.com">Team E-mail</a><br><a href="https://github.com/elifnazozgur/ic-insight">GitHub Repository</a></p>
+  </div>
+</footer>
+<script src="bg.js"></script>
+</body>
+</html>
