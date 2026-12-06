@@ -31,6 +31,7 @@
 <div class="wrap pagehead">
   <h1>Machine learning for routing congestion and thermal hotspots</h1>
   <p class="lead">A predict, improve, verify workflow for placed digital standard-cell designs before detailed routing.</p>
+  <p class="note">Full project title: Machine Learning-Based Routing Congestion and Thermal Hotspot Prediction with Placement Optimization for VLSI Physical Design.</p>
 </div>
 
 <section class="first">
@@ -49,8 +50,8 @@
     <dl class="facts">
       <dt>Data</dt><dd>CircuitNet-N14 (with N28 as fallback) trains the prediction models. Open designs generated with OpenROAD-flow-scripts are used for optimization and verification. Splits are made by design, and at least three designs never appear in training.</dd>
       <dt>Representation</dt><dd>The netlist is modeled as a hypergraph and rasterized into seven channels: cell, pin and net density, RUDY, Pin-RUDY, macro mask and power density.</dd>
-      <dt>Thermal reference</dt><dd>A 2D steady-state finite-difference solver turns the total power map into a simulated temperature map, which is checked against HotSpot. These are simulated references, not measured temperatures.</dd>
-      <dt>Models</dt><dd>Density-threshold and early-global-routing references, Random Forest and XGBoost, a RouteNet-style FCN and a U-Net are compared on the same split.</dd>
+      <dt>Thermal reference</dt><dd>A 2D steady-state finite-difference solver turns the total power map into a simulated temperature map, which is checked against HotSpot on at least three small designs. These are simulated references, not measured temperatures.</dd>
+      <dt>Models</dt><dd>Density-threshold and early-global-routing references, Random Forest and XGBoost, a RouteNet-style FCN and the main U-Net model are compared on the same split.</dd>
       <dt>Optimization</dt><dd>Cell inflation with greedy local search or simulated annealing minimizes J(x) = αC + βT + γΔHPWL. Every candidate must stay legal, and invalid moves are rolled back.</dd>
       <dt>Verification</dt><dd>Original and improved placements are compared with OpenROAD global-routing overflow, DEF-based wirelength and legality checks, and a recomputed thermal reference. Only relative before/after changes within the same tool are reported.</dd>
     </dl>
@@ -65,11 +66,11 @@
       <table>
         <thead><tr><th>Criterion</th><th>Target</th></tr></thead>
         <tbody>
-          <tr><td class="t">Congestion prediction</td><td>Hotspot F1 ≥ 0.70 and at least 0.10 above the baselines</td></tr>
-          <tr><td class="t">Thermal prediction</td><td>ROC-AUC ≥ 0.85 and NRMSE ≤ 10%</td></tr>
+          <tr><td class="t">Congestion prediction</td><td>Hotspot F1 ≥ 0.70 on held-out designs, and at least 0.10 above all baselines (non-ML references and Random Forest / XGBoost)</td></tr>
+          <tr><td class="t">Thermal prediction</td><td>ROC-AUC ≥ 0.85 and NRMSE ≤ 10% with respect to the reference solver (fidelity to the simulation, not a temperature measurement)</td></tr>
           <tr><td class="t">Prediction time</td><td>≤ 10 seconds per design on a single GPU</td></tr>
-          <tr><td class="t">Optimization effect</td><td>At least 10% mean reduction in OpenROAD total overflow</td></tr>
-          <tr><td class="t">Placement quality</td><td>No overlap, wirelength increase ≤ 5%, fixed macros preserved</td></tr>
+          <tr><td class="t">Optimization effect</td><td>At least 10% mean reduction in OpenROAD total overflow. Supporting measures: at least 15% smaller predicted hotspot area and 10% lower peak temperature rise</td></tr>
+          <tr><td class="t">Placement quality</td><td>No overlap, legal rows and sites, wirelength increase ≤ 5%, fixed macros preserved</td></tr>
         </tbody>
       </table>
     </div>
@@ -81,7 +82,7 @@
     <h2>Scope and limits</h2>
     <div class="prose">
       <p>IC Insight is an advisory research prototype. It does not perform detailed routing, DRC/LVS repair, timing closure or sign-off, and it does not model 3D thermal physics.</p>
-      <p>CircuitNet labels come from a commercial flow while verification uses OpenROAD, so absolute overflow values are never compared across the two. The hosted demo accepts no uploads and works only on bundled public examples. Private designs are processed only by the local command-line tool.</p>
+      <p>CircuitNet labels come from a commercial flow while verification uses OpenROAD, so absolute overflow values are never compared across the two. The hosted demo accepts no uploads and works only on bundled public examples. Optimization and OpenROAD verification run locally, and the demo shows precomputed comparisons. Private designs are processed only by the local command-line tool.</p>
     </div>
   </div>
 </section>
