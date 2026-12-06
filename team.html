@@ -10,6 +10,57 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+  /* Vertical team layout: photo on the left, bio on the right */
+  .team {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .team .member {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 1.75rem;
+    align-items: start;
+    text-align: left;
+  }
+  .team .member .avatar {
+    width: 160px;
+    height: 160px;
+    margin: 0;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+  }
+  .team .member .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .team .member .info h3 {
+    margin-top: 0;
+  }
+  .team .member .info p {
+    margin: 0 0 .8rem;
+    line-height: 1.6;
+  }
+  .team .member .info a {
+    display: inline-block;
+  }
+  @media (max-width: 640px) {
+    .team .member {
+      grid-template-columns: 1fr;
+    }
+    .team .member .avatar {
+      width: 120px;
+      height: 120px;
+    }
+  }
+</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -36,30 +87,43 @@
 <section class="first">
   <div class="wrap">
     <div class="team">
+
       <article class="member">
         <!-- For a photo use: <div class="avatar"><img src="img/arjen.jpg" alt="Arjen Tüysüz"></div> -->
         <div class="avatar">AT</div>
-        <h3>Arjen Tüysüz</h3>
-        <p>Data pipeline and prediction models: rasterizer, design-level split, FCN and U-Net.</p>
-        <a href="https://www.linkedin.com/in/arjentuysuz/">LinkedIn</a>
+        <div class="info">
+          <h3>Arjen Tüysüz</h3>
+          <p>Arjen Tüysüz is an Artificial Intelligence Engineering student at TOBB University of Economics and Technology. His academic and professional interests include machine learning, deep learning, optimization algorithms and data analytics. He has worked on various projects involving time-series forecasting, predictive modeling, database systems, and end-to-end software development. During his software development internship at Noda Bilişim, he gained practical experience in software development processes and applying his technical knowledge in a professional environment. He is particularly interested in combining artificial intelligence, optimization techniques, and software engineering to develop efficient, intelligent, and data-driven solutions to complex engineering problems.</p>
+          <p>In IC Insight, he is responsible for the placement optimization step, which proposes legal cell movements to reduce predicted routing congestion and thermal hotspot risks in VLSI physical design. His responsibilities also include independently verifying the effectiveness of these movements through before-and-after evaluations using OpenROAD and contributing to the development of interfaces that integrate external engineering tools, such as OpenROAD and HotSpot, into the project's workflow.</p>
+          <a href="https://www.linkedin.com/in/arjentuysuz/">LinkedIn</a>
+        </div>
       </article>
+
       <article class="member">
         <div class="avatar">EE</div>
-        <h3>Ece Gamze Ergün</h3>
-        <p>Placement optimization (Stage A) and independent verification with OpenROAD.</p>
-        <a href="https://www.linkedin.com/in/ece-gamze-erg%C3%BCn-3b3aa1267/">LinkedIn</a>
+        <div class="info">
+          <h3>Ece Gamze Ergün</h3>
+          <p>Ece Gamze Ergün is an Industrial Engineering student at TOBB University of Economics and Technology, completing a double major in Artificial Intelligence Engineering. Her background combines operations research and supply chain practice with machine learning and optimization. During her internship in the Supply Chain Directorate at Roketsan, she developed automation for supply chain tasks. She is interested in applying optimization and AI to engineering decision problems. In IC Insight, she is responsible for the placement optimization step, which proposes legal cell moves that aim to reduce predicted congestion and thermal risk, and for the independent verification of those moves with OpenROAD before and after the change. She also works on the interface that connects the project to external tools such as OpenROAD and HotSpot.</p>
+          <a href="https://www.linkedin.com/in/ece-gamze-erg%C3%BCn-3b3aa1267/">LinkedIn</a>
+        </div>
       </article>
+
       <article class="member">
         <div class="avatar">EÖ</div>
-        <h3>Elif Naz Özgür</h3>
-        <p>Thermal reference solver, HotSpot comparison and ablation studies.</p>
-        <a href="https://www.linkedin.com/in/elif-naz-%C3%B6zg%C3%BCr-4b874b27a/">LinkedIn</a>
+        <div class="info">
+          <h3>Elif Naz Özgür</h3>
+          <p>Elif Naz Özgür is a Materials Science and Nanotechnology Engineering graduate of TOBB University of Economics and Technology, now completing a double major in Computer Engineering. Her background spans computational materials science, including DFT research at Bilkent UNAM, and engineering practice as a tool design intern at Turkish Aerospace. She is interested in semiconductors, AI for materials and machine-learning-driven design automation. In IC Insight, she is responsible for converting circuit placement data into image-like feature maps (graph-to-image), running the OpenROAD-flow-scripts designs, and building the simulated thermal reference solver with its HotSpot comparison. She also leads the ablation studies that measure which features drive the prediction results.</p>
+          <a href="https://www.linkedin.com/in/elif-naz-%C3%B6zg%C3%BCr-4b874b27a/">LinkedIn</a>
+        </div>
       </article>
+
       <article class="member">
         <div class="avatar"><img src="img/melike.jpg" alt="Melike Korkmaz"></div>
-        <h3>Melike Korkmaz</h3>
-        <p>Baseline methods, evaluation scripts, Streamlit interface and command-line pipeline.</p>
-        <a href="https://www.linkedin.com/in/melike-korkmaz-864097250/">LinkedIn</a>
+        <div class="info">
+          <h3>Melike Korkmaz</h3>
+          <p>Melike Korkmaz is an Industrial Engineering student at TOBB University of Economics and Technology, pursuing a double major in Artificial Intelligence Engineering. Her background combines operations research, production planning, and process improvement with artificial intelligence and data-driven solutions. During her internships at Roketsan and Beko, she gained experience in process automation, AI-supported systems, and data management, developing solutions using Python, PostgreSQL. She is interested in applying machine learning, data analytics, and optimization to complex engineering problems. In IC Insight, she is responsible for developing classical machine learning baselines, designing evaluation metrics and experiments, and ensuring fair model comparisons. She also leads the development of the Streamlit-based visualization and decision-support interface, integrating congestion and thermal risk maps, hotspot warnings, and before-and-after results. Additionally, she contributes to project coordination, progress tracking, and technical documentation.</p>
+          <a href="https://www.linkedin.com/in/melike-korkmaz-864097250/">LinkedIn</a>
+        </div>
       </article>
 
     </div>
